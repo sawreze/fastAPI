@@ -7,7 +7,7 @@ engine = create_engine(
     SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
 )
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
+SQLALCHEMY_DATABASE_URL = "sqlite:///./myapi.db"
 Base = declarative_base()
 naming_convention = {
     "ix": 'ix_%(column_0_label)s',

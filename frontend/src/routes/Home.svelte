@@ -28,12 +28,12 @@
 <div class="container my-3">
     <table class="table">
         <thead>
-            <tr class="text-center table-dark"> 
-                <th>번 호</th>
-                <th style="width:50%">제 목</th> 
-                <th>글 쓴 이</th>
-                <th>작 성 일 시</th>
-            </tr> 
+        <tr class="text-center table-dark">
+            <th>번 호</th>
+            <th style="width:50%">제 목</th> 
+            <th>글 쓴 이</th>
+            <th>작 성 일 시</th>
+        </tr>
         </thead> 
         <tbody>
         {#each question_list as question, i} 
@@ -45,6 +45,7 @@
                     <span class="text-danger small mx-2">{question.answers.length}</span> 
                 {/if}
             </td>
+            <td>{ question.user ? question.user.username : "" }</td>            
             <td>{moment(question.create_date).format("YYYY년 MM월 DD일 hh:mm a")}</td>
         </tr>
         {/each} 
