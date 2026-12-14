@@ -1,7 +1,7 @@
 <script>
     import fastapi from "../lib/api"
     import { link } from "svelte-spa-router"
-    import { page } from "../lib/store"
+    import { page, is_login } from "../lib/store"
     import moment from 'moment/min/moment-with-locales' 
     moment.locale('ko')
 
@@ -28,17 +28,18 @@
 <div class="container my-3">
     <table class="table">
         <thead>
-            <tr class="table-dark"> 
+            <tr class="text-center table-dark"> 
                 <th>번 호</th>
-                <th>제 목</th> 
+                <th style="width:50%">제 목</th> 
+                <th>글 쓴 이</th>
                 <th>작 성 일 시</th>
             </tr> 
         </thead> 
         <tbody>
         {#each question_list as question, i} 
-        <tr>
+        <tr class="text-center">
             <td>{ total - ($page * size) - i }</td> 
-            <td>
+            <td class="text-start">
                 <a use:link href="/detail/{question.id}">{question.subject}</a> 
                 {#if question.answers.length > 0 }
                     <span class="text-danger small mx-2">{question.answers.length}</span> 
@@ -72,5 +73,5 @@
         </li> 
     </ul>
     <!-- 페이징 처리끝 -->
-    <a use:link href="/question-create" class="btn btn-primary">질문 등록하기</a>
+    <a use:link href="/question-create" class="btn btn-primary {$is_login ? '' : 'disabled'}">질문 등록하기</a>
 </div>
