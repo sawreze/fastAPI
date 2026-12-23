@@ -8,7 +8,7 @@
     let question_list = [] 
     let size = 10
     let total = 0
-    let kw = ''
+    let kw = ''    
     $: total_page = Math.ceil(total/size)    
 
     function get_question_list() { 
@@ -23,13 +23,11 @@
             kw = $keyword
         }) 
     }
-
-
-    $: get_question_list($page)
+    $:$page, $keyword, get_question_list()
 </script>
 
 <div class="container my-3">
-     <div class="row my-3">
+    <div class="row my-3">
         <div class="col-6">
             <a use:link href="/question-create" 
                 class="btn btn-primary {$is_login ? '' : 'disabled'}">질문 등록하기</a>
@@ -88,7 +86,7 @@
         <!-- 다음 페이지 -->
         <li class="page-item {$page >= total_page-1 && 'disabled'}">
             <button class="page-link" on:click="{() => $page++}">다음</button>
-        </li>  
+        </li> 
     </ul>
     <!-- 페이징 처리끝 -->
 </div>

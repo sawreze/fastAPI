@@ -49,7 +49,3 @@ class User(Base):
     password = Column(String, nullable=False)
     email = Column(String, unique=True, nullable=False)
 
-from pydantic import BaseModel
-
-class QuestionVote(BaseModel):
-    question_id: int

@@ -14,10 +14,10 @@ def get_question_list(db: Session, skip: int = 0, limit: int = 10, keyword: str 
         question_list = question_list \
             .outerjoin(User) \
             .outerjoin(sub_query, sub_query.c.question_id == Question.id) \
-            .filter(Question.subject.ilike(search) |  # 질문제목
-                    Question.content.ilike(search) |  # 질문내용
-                    User.username.ilike(search) |  # 질문작성자
-                    sub_query.c.content.ilike(search) |  # 답변내용
+            .filter(Question.subject.ilike(search) |    # 질문제목
+                    Question.content.ilike(search) |    # 질문내용
+                    User.username.ilike(search) |       # 질문작성자
+                    sub_query.c.content.ilike(search) | # 답변내용
                     sub_query.c.username.ilike(search)  # 답변작성자
                     )
     total = question_list.distinct().count()

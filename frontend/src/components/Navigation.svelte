@@ -1,4 +1,4 @@
-    <script>
+<script>
     import { link } from 'svelte-spa-router'
     import { page, keyword, access_token, username, is_login } from "../lib/store"
 </script>

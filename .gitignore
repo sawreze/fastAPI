@@ -1,5 +1,3 @@
-
-#####################################
 # PyCharm 설정
 .idea
 
@@ -8,14 +6,14 @@
 
 # Node.js
 node_modules/
-#dist
+# dist
 dist-ssr
 *.local
 
 # SQLite 데이터베이스
-# *.db
-# *.sqlite3
-# myapi.db
+*.db
+*.sqlite3
+myapi.db
 
 # Python 캐시
 *.pyc
@@ -39,4 +37,3 @@ myapi/
 
 # Alembic 실행 설정 파일 (GitHub에 등록 권장)
 # alembic.ini
-#####################################
